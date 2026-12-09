@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to **SEBA** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-09
+
+### Added
+- **SEBA Atelier Dynamic Design System:** Centralized configuration (`src/config/theme.config.ts`) driving light/dark monochrome color palettes, `Fraunces` / `DM Sans` / `DM Mono` Google Fonts, typography scale, architectural `2px` chamfered radii, `8px`-rhythm spacing, motion tokens, and aligned shadcn/ui primitives (`Button`, `Card`, `Badge`, `Tabs`, `Sheet`, `Typography`).
+- **Storefront Navigation & Discovery:** Announcement bar, sticky header with mobile drawer menu, interactive fragrance search sheet, quick-collection story strip, editorial hero banner, **Two Ways to Wear SEBA** format cards, and **Shop by Notes** grid.
+- **Catalog & Shopping Bag:** Reusable product cards, tabbed **Best Sellers** collection (`All`, `For Him`, `For Her`, `Pure Attars`), **Roll-On (Attars)** collection, and slide-over Shopping Bag drawer with live item counts, free-shipping progress, quantity controls, and subtotal calculation.
+- **Trust, Gifting & Social Proof:** **Why SEBA?** trust metrics strip, **The Signature Duo Box** gift set spotlight, verified customer reviews, and inverted storefront footer.
+- **Documentation & Release Automation:** Product catalog `README.md`, `AGENTS.md` project/release conventions, and GitHub Actions CI + tag-triggered release workflows.
+
+### Fixed
+- Resolved dark-mode contrast issues on `Badge` variants, active `Tabs` pills, `HeroBanner` secondary CTA button, and footer surface/text tokens.

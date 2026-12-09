@@ -1,0 +1,45 @@
+# Project Guidelines (AGENTS.md)
+
+## Tech Stack
+- **Framework:** React 19 + TypeScript + Vite
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) with CSS theme variables in `src/index.css`
+- **UI Components:** shadcn/ui (`radix-nova` style, `lucide-react` icons) configured in `components.json`
+- **Linter:** Oxlint (`npm run lint`)
+
+## Directory Structure
+- `src/config/theme.config.ts` — single source of truth for SEBA Atelier design tokens (colors, Google Fonts, typography scale, spacing, radii, motion)
+- `src/lib/theme.ts` — applies `themeConfig` CSS variables and Google Fonts dynamically
+- `src/components/ui/` — shadcn/ui components (`button`, `card`, `badge`, `tabs`, `typography`) aligned to SEBA tokens
+- `src/components/` — application-specific components and `theme-provider.tsx`
+- `src/lib/` — shared utilities (`src/lib/utils.ts` for `cn`)
+- `src/index.css` — Tailwind v4 entry point, `@theme inline` token bindings, and `.ds-type-*` typography utilities
+- `@/*` resolves to `src/*` (configured in `vite.config.ts`, `tsconfig.json`, and `tsconfig.app.json`)
+
+## Common Commands
+- `npm run dev` — start the Vite development server
+- `npm run build` — run TypeScript project build (`tsc -b`) and Vite production bundle
+- `npm run lint` — run Oxlint across the project
+- `npx shadcn@latest add <component>` — add a new shadcn/ui component to `src/components/ui/`
+
+## Conventions
+- **UI & Styling:**
+  - Prefer shadcn/ui primitives from `@/components/ui/*` before building custom controls. Install missing primitives with `npx shadcn@latest add <name>`.
+  - Use Tailwind CSS utility classes and semantic design tokens (`bg-background`, `text-foreground`, `bg-card`, `text-muted-foreground`, `border-border`) instead of hardcoded colors so light and dark themes stay consistent.
+  - Use `cn(...)` when conditionally composing `className` values.
+- **TypeScript:**
+  - `tsconfig.app.json` enables `verbatimModuleSyntax`, `erasableSyntaxOnly`, `noUnusedLocals`, and `noUnusedParameters`.
+  - Use `import type { ... }` for type-only imports, and prefer union types or `as const` objects over TypeScript `enum`.
+- **Verification:**
+  - Run `npm run lint` and `npm run build` after making code changes to ensure there are no lint, type, or bundling errors.
+
+## Git, Versioning & Release Workflow
+- **Branching (GitHub Flow):**
+  - `main` is always production-ready and holds all release tags.
+  - Develop changes on short-lived branches (`feat/<topic>`, `fix/<topic>`, `chore/<topic>`, `hotfix/<version>`) and merge back into `main`.
+- **Commits & Versioning:**
+  - Use Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`).
+  - Keep `package.json` `"version"` synchronized with annotated SemVer tags (`vMAJOR.MINOR.PATCH`).
+- **Releases:**
+  - Update `CHANGELOG.md` before cutting a release.
+  - Bump and tag via `npm run release:patch`, `npm run release:minor`, or `npm run release:major`, then push with `git push origin main --follow-tags`.
+  - Pushing a `v*.*.*` tag triggers `.github/workflows/release.yml` to verify lint/build and publish a GitHub Release automatically.
