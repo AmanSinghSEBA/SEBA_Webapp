@@ -43,3 +43,12 @@
   - Update `CHANGELOG.md` before cutting a release.
   - Bump and tag via `npm run release:patch`, `npm run release:minor`, or `npm run release:major`, then push with `git push origin main --follow-tags`.
   - Pushing a `v*.*.*` tag triggers `.github/workflows/release.yml` to verify lint/build and publish a GitHub Release automatically.
+
+## Hosting & Portability
+- **Target Host:** Cloudflare Pages (`seba-webapp`, overridable via GitHub repo variable `CF_PAGES_PROJECT_NAME`), deployed from `.github/workflows/deploy.yml` (`main` → production, PRs → preview URLs).
+- **Required GitHub Secrets:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- **Host Portability Rules:**
+  - Keep `src/` 100% static/browser-standard (no Cloudflare-specific runtime APIs or SDK imports).
+  - Build output is standard static files in `dist/` (`vite.config.ts` reads `VITE_BASE_PATH`, defaulting to `/`).
+  - `public/_redirects` and `public/_headers` configure SPA routing and asset caching cleanly for Cloudflare Pages / Netlify without affecting other static hosts.
+  - To migrate hosts later (Vercel, Netlify, S3, GitHub Pages), only replace the isolated `deploy` job in `.github/workflows/deploy.yml`.
