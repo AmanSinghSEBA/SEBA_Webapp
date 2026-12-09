@@ -52,3 +52,4 @@
   - Build output is standard static files in `dist/` (`vite.config.ts` reads `VITE_BASE_PATH`, defaulting to `/`).
   - `public/_redirects` and `public/_headers` configure SPA routing and asset caching cleanly for Cloudflare Pages / Netlify without affecting other static hosts.
   - To migrate hosts later (Vercel, Netlify, S3, GitHub Pages), only replace the isolated `deploy` job in `.github/workflows/deploy.yml`.
+  - Full deployment, secrets, and release instructions are maintained in `docs/DEPLOYMENT.md`.
