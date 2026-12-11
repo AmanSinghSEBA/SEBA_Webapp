@@ -49,6 +49,7 @@
 - **Required GitHub Secrets:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 - **Host Portability Rules:**
   - Keep `src/` 100% static/browser-standard (no Cloudflare-specific runtime APIs or SDK imports).
+  - Never hardcode backend API URLs in source code—read `import.meta.env.VITE_API_BASE_URL` via `src/lib/api.ts`, configured via `.env.local` locally or GitHub Repository Variable `VITE_API_BASE_URL`.
   - Build output is standard static files in `dist/` (`vite.config.ts` reads `VITE_BASE_PATH`, defaulting to `/`).
   - `public/_redirects` and `public/_headers` configure SPA routing and asset caching cleanly for Cloudflare Pages / Netlify without affecting other static hosts.
   - To migrate hosts later (Vercel, Netlify, S3, GitHub Pages), only replace the isolated `deploy` job in `.github/workflows/deploy.yml`.

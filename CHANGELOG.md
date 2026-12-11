@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Host-portable static build configuration (`VITE_BASE_PATH` in `vite.config.ts`, `.env.example`), SPA fallback routing (`public/_redirects`), and cache/security headers (`public/_headers`).
 - Automated Cloudflare Pages deployment workflow (`.github/workflows/deploy.yml`) with production deploys on `main` and preview deploys on pull requests, isolated from the host-agnostic build job.
 - Comprehensive hosting, Cloudflare Pages, and release documentation in `docs/DEPLOYMENT.md`.
+- Display-only `LiveCatalogSection` fetching `GET /api/v1/catalog/products` using configurable `VITE_API_BASE_URL` (via GitHub Repository Variable or `.env.local`).
 
 ## [0.1.0] - 2026-12-09
 

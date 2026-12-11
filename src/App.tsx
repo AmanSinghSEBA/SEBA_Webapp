@@ -7,6 +7,7 @@ import { CustomerReviewsSection } from '@/components/storefront/customer-reviews
 import { FormatShowcase } from '@/components/storefront/format-showcase'
 import { GiftBoxSpotlight } from '@/components/storefront/gift-box-spotlight'
 import { HeroBanner } from '@/components/storefront/hero-banner'
+import { LiveCatalogSection } from '@/components/storefront/live-catalog-section'
 import { NotesGrid } from '@/components/storefront/notes-grid'
 import { RollOnAttarsSection } from '@/components/storefront/roll-on-attars-section'
 import { StorefrontFooter } from '@/components/storefront/storefront-footer'
@@ -81,6 +82,7 @@ function App() {
         <NotesGrid />
         <BestSellersSection onAddToBag={handleAddToBag} />
         <RollOnAttarsSection onAddToBag={handleAddToBag} />
+        <LiveCatalogSection />
         <TrustMetricsStrip />
         <GiftBoxSpotlight onAddToBag={handleAddToBag} />
         <CustomerReviewsSection />

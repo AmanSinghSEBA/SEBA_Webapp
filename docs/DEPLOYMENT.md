@@ -33,7 +33,9 @@ Automated builds and deployments are handled by `.github/workflows/deploy.yml`. 
    - Add:
      - `CLOUDFLARE_API_TOKEN`: *(the token created above)*
      - `CLOUDFLARE_ACCOUNT_ID`: `9f14594833fabddc77ecf950c103af0c`
-   - *(Optional)* Under **Variables**, set `CF_PAGES_PROJECT_NAME` if you ever rename `seba-webapp`.
+   - *(Optional)* Under **Variables**, set:
+     - `VITE_API_BASE_URL`: your deployed backend base URL (for example `https://seba-server.deepakdurgam26.workers.dev`) so the frontend fetches `/api/v1/catalog/products` without hardcoding any URL in source code.
+     - `CF_PAGES_PROJECT_NAME`: if you ever rename `seba-webapp`.
 
 3. **Trigger the Initial Live Deploy:**
    - Open the **Actions** tab in GitHub, select the latest **Deploy** workflow run, and click **Re-run all jobs** (or push a new commit to `main`).
