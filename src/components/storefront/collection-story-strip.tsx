@@ -1,8 +1,13 @@
 import { Typography } from '@/components/ui/typography'
 import { STORY_COLLECTIONS } from '@/data/storefront'
 import { cn } from '@/lib/utils'
+import { useStorefrontUiStore } from '@/stores/ui-store'
 
 export function CollectionStoryStrip() {
+  const setActiveCollectionTab = useStorefrontUiStore(
+    (state) => state.setActiveCollectionTab
+  )
+
   return (
     <section
       aria-label="Quick collections"
@@ -13,6 +18,11 @@ export function CollectionStoryStrip() {
           <a
             key={item.id}
             href={item.href}
+            onClick={() => {
+              if (item.collectionTab) {
+                setActiveCollectionTab(item.collectionTab)
+              }
+            }}
             className="group flex shrink-0 flex-col items-center gap-2 text-center"
           >
             <div

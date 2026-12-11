@@ -10,6 +10,9 @@
 ## Directory Structure
 - `src/config/theme.config.ts` — single source of truth for SEBA Atelier design tokens (colors, Google Fonts, typography scale, spacing, radii, motion)
 - `src/lib/theme.ts` — applies `themeConfig` CSS variables and Google Fonts dynamically
+- `src/pages/` — route page components (`storefront-page.tsx`, `design-system-page.tsx`)
+- `src/stores/` — Zustand client state stores (`cart-store.ts`, `ui-store.ts`)
+- `src/hooks/` — shared React hooks (`use-catalog-products.ts`, `use-format-price.ts`, `use-theme.ts`, `use-timed-flag.ts`)
 - `src/components/ui/` — shadcn/ui components (`button`, `card`, `badge`, `tabs`, `typography`) aligned to SEBA tokens
 - `src/components/` — application-specific components and `theme-provider.tsx`
 - `src/lib/` — shared utilities (`src/lib/utils.ts` for `cn`)

@@ -1,42 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Typography } from '@/components/ui/typography'
-import { GIFT_BOX_SPOTLIGHT, type ProductItem } from '@/data/storefront'
-import { useTheme } from '@/hooks/use-theme'
+import { GIFT_BOX_SPOTLIGHT } from '@/data/storefront'
+import { useFormatPrice } from '@/hooks/use-format-price'
+import { useTimedFlag } from '@/hooks/use-timed-flag'
+import { useCartStore } from '@/stores/cart-store'
 
-export interface GiftBoxSpotlightProps {
-  onAddToBag: (product: ProductItem) => void
-}
-
-export function GiftBoxSpotlight({ onAddToBag }: GiftBoxSpotlightProps) {
-  const { config } = useTheme()
-  const [justAdded, setJustAdded] = useState(false)
-  const timerRef = useRef<number | null>(null)
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current)
-      }
-    }
-  }, [])
-
-  const formatPrice = (amount: number) =>
-    `${config.brand.currencySymbol}${amount.toLocaleString(config.brand.locale)}`
+export function GiftBoxSpotlight() {
+  const addItem = useCartStore((state) => state.addItem)
+  const formatPrice = useFormatPrice()
+  const [justAdded, triggerAdded] = useTimedFlag()
 
   const handleShop = () => {
-    onAddToBag(GIFT_BOX_SPOTLIGHT.product)
-    setJustAdded(true)
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current)
-    }
-    timerRef.current = window.setTimeout(() => {
-      setJustAdded(false)
-      timerRef.current = null
-    }, 1200)
+    addItem(GIFT_BOX_SPOTLIGHT.product)
+    triggerAdded()
   }
 
   return (

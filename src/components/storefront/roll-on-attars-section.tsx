@@ -1,13 +1,9 @@
 import { ArrowRight } from 'lucide-react'
-import { Typography } from '@/components/ui/typography'
 import { ProductCard } from '@/components/storefront/product-card'
-import { ROLLON_ATTARS_SECTION, type ProductItem } from '@/data/storefront'
+import { Typography } from '@/components/ui/typography'
+import { ROLLON_ATTARS_SECTION } from '@/data/storefront'
 
-export interface RollOnAttarsSectionProps {
-  onAddToBag: (product: ProductItem) => void
-}
-
-export function RollOnAttarsSection({ onAddToBag }: RollOnAttarsSectionProps) {
+export function RollOnAttarsSection() {
   return (
     <section
       id="rollon-attars"
@@ -44,11 +40,7 @@ export function RollOnAttarsSection({ onAddToBag }: RollOnAttarsSectionProps) {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
         {ROLLON_ATTARS_SECTION.items.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            onAddToBag={onAddToBag}
-          />
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
     </section>

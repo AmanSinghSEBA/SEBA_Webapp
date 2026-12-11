@@ -1,6 +1,7 @@
 export interface NavLinkItem {
   label: string
   href: string
+  collectionTab?: CollectionCategory
 }
 
 export interface StoryCollectionItem {
@@ -12,6 +13,7 @@ export interface StoryCollectionItem {
   imageAlt: string
   isFeatured?: boolean
   isSecondaryRing?: boolean
+  collectionTab?: CollectionCategory
 }
 
 export interface FormatCardItem {
@@ -68,10 +70,10 @@ export const ANNOUNCEMENT_BAR = {
 } as const
 
 export const HEADER_NAV_LINKS: readonly NavLinkItem[] = [
-  { label: 'Best Sellers', href: '#bestsellers' },
-  { label: 'For Him', href: '#bestsellers' },
-  { label: 'For Her', href: '#bestsellers' },
-  { label: 'Pure Attars', href: '#rollon-attars' },
+  { label: 'Best Sellers', href: '#bestsellers', collectionTab: 'all' },
+  { label: 'For Him', href: '#bestsellers', collectionTab: 'him' },
+  { label: 'For Her', href: '#bestsellers', collectionTab: 'her' },
+  { label: 'Pure Attars', href: '#rollon-attars', collectionTab: 'attar' },
   { label: 'By Notes', href: '#notes' },
   { label: 'Gift Boxes', href: '#gift-boxes' },
 ]
@@ -84,6 +86,7 @@ export const STORY_COLLECTIONS: readonly StoryCollectionItem[] = [
     image: '/images/fragrance-oud.jpg',
     imageAlt: 'SEBA Best Seller Extrait de Parfum bottle',
     isFeatured: true,
+    collectionTab: 'all',
   },
   {
     id: 'for-him',
@@ -91,6 +94,7 @@ export const STORY_COLLECTIONS: readonly StoryCollectionItem[] = [
     href: '#bestsellers',
     image: '/images/fragrance-neroli.jpg',
     imageAlt: 'SEBA Men fragrance bottle',
+    collectionTab: 'him',
   },
   {
     id: 'for-her',
@@ -98,6 +102,7 @@ export const STORY_COLLECTIONS: readonly StoryCollectionItem[] = [
     href: '#bestsellers',
     image: '/images/fragrance-rose.jpg',
     imageAlt: 'SEBA Women floral perfume flacon',
+    collectionTab: 'her',
   },
   {
     id: 'pure-attars',
@@ -107,6 +112,7 @@ export const STORY_COLLECTIONS: readonly StoryCollectionItem[] = [
     image: '/images/fragrance-attar.jpg',
     imageAlt: 'SEBA concentrated roll-on attar oil vial',
     isSecondaryRing: true,
+    collectionTab: 'attar',
   },
   {
     id: 'gift-sets',

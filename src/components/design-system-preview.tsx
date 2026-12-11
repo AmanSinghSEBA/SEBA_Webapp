@@ -8,6 +8,7 @@ import {
   Sparkles,
   Sun,
 } from 'lucide-react'
+import { Link } from 'react-router'
 import { useTheme } from '@/hooks/use-theme'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -104,11 +105,7 @@ const COLLECTION_PREVIEW: Record<
   },
 }
 
-export function DesignSystemPreview({
-  onBackToStorefront,
-}: {
-  onBackToStorefront?: () => void
-}) {
+export function DesignSystemPreview() {
   const { config, mode, toggleMode } = useTheme()
   const [bagCount, setBagCount] = useState(2)
   const palette = config.colors[mode]
@@ -177,12 +174,12 @@ export function DesignSystemPreview({
           </div>
 
           <div className="flex items-center gap-2">
-            {onBackToStorefront ? (
-              <Button variant="ghost" size="sm" onClick={onBackToStorefront}>
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/">
                 <ArrowLeft />
                 <span>Storefront</span>
-              </Button>
-            ) : null}
+              </Link>
+            </Button>
             <Badge variant="secondary" className="ds-type-mono-sm">
               {mode.toUpperCase()}
             </Badge>

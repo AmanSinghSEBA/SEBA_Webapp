@@ -11,6 +11,7 @@ import {
   Trash2,
   User,
 } from 'lucide-react'
+import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -29,33 +30,38 @@ import {
   HEADER_NAV_LINKS,
   type ProductItem,
 } from '@/data/storefront'
+import { useFormatPrice } from '@/hooks/use-format-price'
 import { useTheme } from '@/hooks/use-theme'
+import { useCartStore } from '@/stores/cart-store'
+import { useStorefrontUiStore } from '@/stores/ui-store'
 
 export interface BagLineItem {
   product: ProductItem
   quantity: number
 }
 
-export interface StorefrontHeaderProps {
-  bagItems: readonly BagLineItem[]
-  onAddToBag: (product: ProductItem) => void
-  onUpdateQuantity: (productId: string, delta: number) => void
-  onRemoveItem: (productId: string) => void
-  onOpenDesignSystem?: () => void
-}
-
-export function StorefrontHeader({
-  bagItems,
-  onAddToBag,
-  onUpdateQuantity,
-  onRemoveItem,
-  onOpenDesignSystem,
-}: StorefrontHeaderProps) {
+export function StorefrontHeader() {
   const { config, mode, toggleMode } = useTheme()
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
+  const formatPrice = useFormatPrice()
+
+  const bagItems = useCartStore((state) => state.items)
+  const addItem = useCartStore((state) => state.addItem)
+  const updateQuantity = useCartStore((state) => state.updateQuantity)
+  const removeItem = useCartStore((state) => state.removeItem)
+
+  const mobileMenuOpen = useStorefrontUiStore((state) => state.mobileMenuOpen)
+  const setMobileMenuOpen = useStorefrontUiStore(
+    (state) => state.setMobileMenuOpen
+  )
+  const searchOpen = useStorefrontUiStore((state) => state.searchOpen)
+  const setSearchOpen = useStorefrontUiStore((state) => state.setSearchOpen)
+  const bagOpen = useStorefrontUiStore((state) => state.bagOpen)
+  const setBagOpen = useStorefrontUiStore((state) => state.setBagOpen)
+  const setActiveCollectionTab = useStorefrontUiStore(
+    (state) => state.setActiveCollectionTab
+  )
+
   const [searchQuery, setSearchQuery] = useState('')
-  const [bagOpen, setBagOpen] = useState(false)
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0)
   const subtotal = bagItems.reduce(
@@ -73,9 +79,6 @@ export function StorefrontHeader({
         item.concentrationTag.toLowerCase().includes(query)
     )
   }, [searchQuery])
-
-  const formatPrice = (amount: number) =>
-    `${config.brand.currencySymbol}${amount.toLocaleString(config.brand.locale)}`
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xs">
@@ -111,6 +114,11 @@ export function StorefrontHeader({
                   <SheetClose asChild key={item.label}>
                     <a
                       href={item.href}
+                      onClick={() => {
+                        if (item.collectionTab) {
+                          setActiveCollectionTab(item.collectionTab)
+                        }
+                      }}
                       className="ds-type-label-lg flex items-center justify-between border-b border-border/60 py-3 text-foreground transition-colors hover:text-muted-foreground"
                     >
                       <span>{item.label}</span>
@@ -132,24 +140,24 @@ export function StorefrontHeader({
                       : 'Switch to Light Mode'}
                   </span>
                 </Button>
-                {onOpenDesignSystem ? (
-                  <SheetClose asChild>
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start"
-                      onClick={onOpenDesignSystem}
-                    >
+                <SheetClose asChild>
+                  <Button
+                    asChild
+                    variant="ghost"
+                    className="w-full justify-start"
+                  >
+                    <Link to="/design-system">
                       <Palette />
                       <span>View Design System</span>
-                    </Button>
-                  </SheetClose>
-                ) : null}
+                    </Link>
+                  </Button>
+                </SheetClose>
               </div>
             </SheetContent>
           </Sheet>
 
-          <a
-            href="#"
+          <Link
+            to="/"
             className="flex flex-col leading-none md:flex-row md:items-baseline md:gap-2.5"
           >
             <Typography
@@ -166,7 +174,7 @@ export function StorefrontHeader({
             >
               {config.brand.tagline}
             </Typography>
-          </a>
+          </Link>
         </div>
 
         {/* Center: Desktop Main Navigation */}
@@ -178,6 +186,11 @@ export function StorefrontHeader({
             <a
               key={item.label}
               href={item.href}
+              onClick={() => {
+                if (item.collectionTab) {
+                  setActiveCollectionTab(item.collectionTab)
+                }
+              }}
               className="ds-type-label-lg text-muted-foreground transition-colors duration-(--ds-motion-state-duration) ease-(--ds-motion-state-easing) hover:text-foreground"
             >
               {item.label}
@@ -187,18 +200,18 @@ export function StorefrontHeader({
 
         {/* Right: Utility Icon Actions */}
         <div className="flex items-center gap-1 sm:gap-1.5">
-          {onOpenDesignSystem ? (
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={onOpenDesignSystem}
-              aria-label="View design system tokens"
-              title="Design System Tokens"
-              className="hidden lg:inline-flex"
-            >
+          <Button
+            asChild
+            variant="ghost"
+            size="icon"
+            aria-label="View design system tokens"
+            title="Design System Tokens"
+            className="hidden lg:inline-flex"
+          >
+            <Link to="/design-system">
               <Palette />
-            </Button>
-          ) : null}
+            </Link>
+          </Button>
 
           <Button
             variant="ghost"
@@ -286,7 +299,7 @@ export function StorefrontHeader({
                         <Button
                           size="sm"
                           onClick={() => {
-                            onAddToBag(product)
+                            addItem(product)
                             setSearchOpen(false)
                             setBagOpen(true)
                           }}
@@ -379,7 +392,7 @@ export function StorefrontHeader({
                               variant="ghost"
                               size="icon-xs"
                               aria-label={`Remove ${product.title}`}
-                              onClick={() => onRemoveItem(product.id)}
+                              onClick={() => removeItem(product.id)}
                             >
                               <Trash2 />
                             </Button>
@@ -391,7 +404,7 @@ export function StorefrontHeader({
                                 variant="ghost"
                                 size="icon-xs"
                                 aria-label={`Decrease quantity of ${product.title}`}
-                                onClick={() => onUpdateQuantity(product.id, -1)}
+                                onClick={() => updateQuantity(product.id, -1)}
                               >
                                 <Minus />
                               </Button>
@@ -402,7 +415,7 @@ export function StorefrontHeader({
                                 variant="ghost"
                                 size="icon-xs"
                                 aria-label={`Increase quantity of ${product.title}`}
-                                onClick={() => onUpdateQuantity(product.id, 1)}
+                                onClick={() => updateQuantity(product.id, 1)}
                               >
                                 <Plus />
                               </Button>

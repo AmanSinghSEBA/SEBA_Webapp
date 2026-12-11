@@ -2,15 +2,12 @@ import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Typography } from '@/components/ui/typography'
 import { useCatalogProducts } from '@/hooks/use-catalog-products'
-import { useTheme } from '@/hooks/use-theme'
+import { useFormatPrice } from '@/hooks/use-format-price'
 
 export function LiveCatalogSection() {
-  const { config } = useTheme()
+  const formatPrice = useFormatPrice()
   const { data, error, isConfigured, isError, isPending } =
     useCatalogProducts()
-
-  const formatPrice = (amount: number) =>
-    `${config.brand.currencySymbol}${amount.toLocaleString(config.brand.locale)}`
 
   return (
     <section

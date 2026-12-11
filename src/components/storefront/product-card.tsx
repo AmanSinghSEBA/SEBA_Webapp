@@ -1,49 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
 import { Check, Star } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Typography } from '@/components/ui/typography'
 import type { ProductItem } from '@/data/storefront'
-import { useTheme } from '@/hooks/use-theme'
+import { useFormatPrice } from '@/hooks/use-format-price'
+import { useTimedFlag } from '@/hooks/use-timed-flag'
+import { useCartStore } from '@/stores/cart-store'
 
 export interface ProductCardProps {
   product: ProductItem
-  onAddToBag: (product: ProductItem) => void
   className?: string
 }
 
-export function ProductCard({
-  product,
-  onAddToBag,
-  className,
-}: ProductCardProps) {
-  const { config } = useTheme()
-  const [justAdded, setJustAdded] = useState(false)
-  const timerRef = useRef<number | null>(null)
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current)
-      }
-    }
-  }, [])
+export function ProductCard({ product, className }: ProductCardProps) {
+  const addItem = useCartStore((state) => state.addItem)
+  const formatPrice = useFormatPrice()
+  const [justAdded, triggerAdded] = useTimedFlag()
 
   const handleAdd = () => {
-    onAddToBag(product)
-    setJustAdded(true)
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current)
-    }
-    timerRef.current = window.setTimeout(() => {
-      setJustAdded(false)
-      timerRef.current = null
-    }, 1200)
+    addItem(product)
+    triggerAdded()
   }
-
-  const formatPrice = (amount: number) =>
-    `${config.brand.currencySymbol}${amount.toLocaleString(config.brand.locale)}`
 
   return (
     <Card className={`h-full justify-between gap-0 py-0 ${className ?? ''}`}>

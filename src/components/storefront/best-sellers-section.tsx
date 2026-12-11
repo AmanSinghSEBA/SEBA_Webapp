@@ -1,16 +1,13 @@
+import { ProductCard } from '@/components/storefront/product-card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Typography } from '@/components/ui/typography'
-import { ProductCard } from '@/components/storefront/product-card'
 import {
   BEST_SELLER_PRODUCTS,
   BEST_SELLER_TABS,
   type CollectionCategory,
   type ProductItem,
 } from '@/data/storefront'
-
-export interface BestSellersSectionProps {
-  onAddToBag: (product: ProductItem) => void
-}
+import { useStorefrontUiStore } from '@/stores/ui-store'
 
 function filterProducts(category: CollectionCategory): readonly ProductItem[] {
   if (category === 'all') return BEST_SELLER_PRODUCTS
@@ -19,13 +16,22 @@ function filterProducts(category: CollectionCategory): readonly ProductItem[] {
   )
 }
 
-export function BestSellersSection({ onAddToBag }: BestSellersSectionProps) {
+export function BestSellersSection() {
+  const activeTab = useStorefrontUiStore((state) => state.activeCollectionTab)
+  const setActiveTab = useStorefrontUiStore(
+    (state) => state.setActiveCollectionTab
+  )
+
   return (
     <section
       id="bestsellers"
       className="mx-auto max-w-(--ds-container-max) px-4 py-8 sm:px-6 sm:py-12"
     >
-      <Tabs defaultValue="all" className="gap-6">
+      <Tabs
+        value={activeTab}
+        onValueChange={(value) => setActiveTab(value as CollectionCategory)}
+        className="gap-6"
+      >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-1">
             <Typography
@@ -76,7 +82,6 @@ export function BestSellersSection({ onAddToBag }: BestSellersSectionProps) {
                   <ProductCard
                     key={`${tab.value}-${product.id}`}
                     product={product}
-                    onAddToBag={onAddToBag}
                   />
                 ))}
               </div>
