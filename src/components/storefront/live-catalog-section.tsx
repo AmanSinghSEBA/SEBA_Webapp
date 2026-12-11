@@ -1,48 +1,13 @@
-import { useEffect, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Typography } from '@/components/ui/typography'
+import { useCatalogProducts } from '@/hooks/use-catalog-products'
 import { useTheme } from '@/hooks/use-theme'
-import {
-  ApiNotConfiguredError,
-  fetchCatalogProducts,
-  type CatalogProductDto,
-} from '@/lib/api'
-
-type LoadState =
-  | { status: 'loading' }
-  | { status: 'unconfigured' }
-  | { status: 'error'; message: string }
-  | { status: 'success'; items: CatalogProductDto[] }
 
 export function LiveCatalogSection() {
   const { config } = useTheme()
-  const [state, setState] = useState<LoadState>({ status: 'loading' })
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    fetchCatalogProducts(controller.signal)
-      .then((items) => {
-        setState({ status: 'success', items })
-      })
-      .catch((err: unknown) => {
-        if (controller.signal.aborted) return
-        if (err instanceof ApiNotConfiguredError) {
-          setState({ status: 'unconfigured' })
-          return
-        }
-        setState({
-          status: 'error',
-          message:
-            err instanceof Error
-              ? err.message
-              : 'Unable to load catalog products.',
-        })
-      })
-
-    return () => controller.abort()
-  }, [])
+  const { data, error, isConfigured, isError, isPending } =
+    useCatalogProducts()
 
   const formatPrice = (amount: number) =>
     `${config.brand.currencySymbol}${amount.toLocaleString(config.brand.locale)}`
@@ -59,9 +24,9 @@ export function LiveCatalogSection() {
             <Badge variant="outline" className="ds-type-mono-sm">
               GET /api/v1/catalog/products
             </Badge>
-            {state.status === 'success' ? (
+            {data ? (
               <Badge variant="secondary" className="ds-type-mono-sm">
-                {state.items.length} ITEMS
+                {data.length} ITEMS
               </Badge>
             ) : null}
           </div>
@@ -83,7 +48,19 @@ export function LiveCatalogSection() {
         </div>
       </div>
 
-      {state.status === 'loading' ? (
+      {!isConfigured ? (
+        <Card className="bg-surface-low p-6">
+          <Typography variant="title-md" as="p">
+            API base URL is not configured
+          </Typography>
+          <Typography variant="body-sm" className="mt-1 text-muted-foreground">
+            Set <code className="ds-type-mono-sm">VITE_API_BASE_URL</code> in
+            GitHub Repository Variables (or{' '}
+            <code className="ds-type-mono-sm">.env.local</code> locally) to load
+            live catalog data.
+          </Typography>
+        </Card>
+      ) : isPending ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((slot) => (
             <Card key={slot} className="gap-3 p-5">
@@ -94,35 +71,20 @@ export function LiveCatalogSection() {
             </Card>
           ))}
         </div>
-      ) : null}
-
-      {state.status === 'unconfigured' ? (
-        <Card className="bg-surface-low p-6">
-          <Typography variant="title-md" as="p">
-            API base URL is not configured
-          </Typography>
-          <Typography variant="body-sm" className="mt-1 text-muted-foreground">
-            Set <code className="ds-type-mono-sm">VITE_API_BASE_URL</code> in
-            GitHub Repository Variables (or <code className="ds-type-mono-sm">.env.local</code>{' '}
-            locally) to load live catalog data.
-          </Typography>
-        </Card>
-      ) : null}
-
-      {state.status === 'error' ? (
+      ) : isError ? (
         <Card className="border-destructive/40 bg-surface-low p-6">
           <Typography variant="title-md" as="p" className="text-destructive">
             Failed to load live catalog
           </Typography>
           <Typography variant="body-sm" className="mt-1 text-muted-foreground">
-            {state.message}
+            {error instanceof Error
+              ? error.message
+              : 'Unable to load catalog products.'}
           </Typography>
         </Card>
-      ) : null}
-
-      {state.status === 'success' ? (
+      ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {state.items.map((item) => (
+          {data.map((item) => (
             <Card key={item.id} className="justify-between gap-3 py-4">
               <CardHeader className="space-y-2 pb-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -178,7 +140,7 @@ export function LiveCatalogSection() {
             </Card>
           ))}
         </div>
-      ) : null}
+      )}
     </section>
   )
 }

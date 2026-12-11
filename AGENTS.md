@@ -2,9 +2,10 @@
 
 ## Tech Stack
 - **Framework:** React 19 + TypeScript + Vite
+- **Routing & State:** React Router (`react-router`), Zustand (`src/stores/cart-store.ts`), TanStack Query (`@tanstack/react-query`)
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) with CSS theme variables in `src/index.css`
 - **UI Components:** shadcn/ui (`radix-nova` style, `lucide-react` icons) configured in `components.json`
-- **Linter:** Oxlint (`npm run lint`)
+- **Testing & Linting:** Vitest (`npm test`), Playwright (`npm run test:e2e`), Oxlint (`npm run lint`)
 
 ## Directory Structure
 - `src/config/theme.config.ts` — single source of truth for SEBA Atelier design tokens (colors, Google Fonts, typography scale, spacing, radii, motion)
@@ -19,6 +20,8 @@
 - `npm run dev` — start the Vite development server
 - `npm run build` — run TypeScript project build (`tsc -b`) and Vite production bundle
 - `npm run lint` — run Oxlint across the project
+- `npm test` — run Vitest unit and component tests
+- `npm run test:e2e` — run Playwright end-to-end tests
 - `npx shadcn@latest add <component>` — add a new shadcn/ui component to `src/components/ui/`
 
 ## Conventions
@@ -30,7 +33,7 @@
   - `tsconfig.app.json` enables `verbatimModuleSyntax`, `erasableSyntaxOnly`, `noUnusedLocals`, and `noUnusedParameters`.
   - Use `import type { ... }` for type-only imports, and prefer union types or `as const` objects over TypeScript `enum`.
 - **Verification:**
-  - Run `npm run lint` and `npm run build` after making code changes to ensure there are no lint, type, or bundling errors.
+  - Run `npm run lint`, `npm test`, and `npm run build` after making code changes to ensure there are no lint, test, type, or bundling errors.
 
 ## Git, Versioning & Release Workflow
 - **Branching (GitHub Flow):**
