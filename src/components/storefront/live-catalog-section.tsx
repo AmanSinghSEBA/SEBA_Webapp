@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Typography } from '@/components/ui/typography'
 import { useCatalogProducts } from '@/hooks/use-catalog-products'
 import { useFormatPrice } from '@/hooks/use-format-price'
+import { getMediaUrl } from '@/lib/api'
 
 export function LiveCatalogSection() {
   const formatPrice = useFormatPrice()
@@ -81,9 +82,26 @@ export function LiveCatalogSection() {
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.map((item) => (
-            <Card key={item.id} className="justify-between gap-3 py-4">
-              <CardHeader className="space-y-2 pb-0">
+          {data.map((item) => {
+            const imageUrl = getMediaUrl(item.imageKey)
+
+            return (
+              <Card
+                key={item.id}
+                className="justify-between gap-3 overflow-hidden pt-0 pb-4"
+              >
+                {imageUrl ? (
+                  <div className="aspect-4/3 w-full overflow-hidden border-b border-border bg-surface-low">
+                    <img
+                      src={imageUrl}
+                      alt={item.title}
+                      loading="lazy"
+                      className="size-full object-cover"
+                    />
+                  </div>
+                ) : null}
+
+                <CardHeader className="space-y-2 pt-4 pb-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Badge variant="outline" className="ds-type-mono-sm uppercase">
                     {item.format}
@@ -135,7 +153,8 @@ export function LiveCatalogSection() {
                 </div>
               </CardContent>
             </Card>
-          ))}
+            )
+          })}
         </div>
       )}
     </section>

@@ -26,10 +26,11 @@ function renderWithProviders() {
 describe('LiveCatalogSection', () => {
   afterEach(() => {
     vi.restoreAllMocks()
+    vi.unstubAllEnvs()
   })
 
   it('shows unconfigured notice when VITE_API_BASE_URL is empty', () => {
-    vi.spyOn(api, 'getApiBaseUrl').mockReturnValue('')
+    vi.stubEnv('VITE_API_BASE_URL', '')
     renderWithProviders()
 
     expect(
@@ -38,7 +39,7 @@ describe('LiveCatalogSection', () => {
   })
 
   it('renders fetched catalog products from API', async () => {
-    vi.spyOn(api, 'getApiBaseUrl').mockReturnValue('https://api.example.com')
+    vi.stubEnv('VITE_API_BASE_URL', 'https://api.example.com')
     vi.spyOn(api, 'fetchCatalogProducts').mockResolvedValue([
       {
         id: 'sovereign-oud',
@@ -50,6 +51,7 @@ describe('LiveCatalogSection', () => {
         mrpInr: 1599,
         categories: ['him'],
         inStock: true,
+        imageKey: 'products/sovereign-oud/sample.webp',
       },
     ])
 
@@ -58,5 +60,10 @@ describe('LiveCatalogSection', () => {
     expect(await screen.findByText('Sovereign Oud')).toBeInTheDocument()
     expect(screen.getByText('In Stock')).toBeInTheDocument()
     expect(screen.getByText('₹899')).toBeInTheDocument()
+    const img = screen.getByRole('img', { name: 'Sovereign Oud' })
+    expect(img).toHaveAttribute(
+      'src',
+      'https://api.example.com/api/v1/media/products/sovereign-oud/sample.webp'
+    )
   })
 })

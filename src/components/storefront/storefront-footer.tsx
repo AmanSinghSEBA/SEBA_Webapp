@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { Typography } from '@/components/ui/typography'
 import { FOOTER_CONTENT } from '@/data/storefront'
 import { useTheme } from '@/hooks/use-theme'
@@ -66,10 +67,16 @@ export function StorefrontFooter() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-current/15 pt-6">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-current/15 pt-6">
           <Typography variant="body-sm" className="opacity-70">
             {FOOTER_CONTENT.copyright}
           </Typography>
+          <Link
+            to="/admin"
+            className="ds-type-mono-sm opacity-65 transition-opacity hover:opacity-100"
+          >
+            Catalog Studio
+          </Link>
         </div>
       </div>
     </footer>
